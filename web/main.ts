@@ -1620,8 +1620,8 @@ window.addEventListener("beforeunload", () => {
 mountPromptBar($("studio").parentElement!, {
   examples: [
     {
-      id: "rainy-night-new-york",
-      sentence: "rainy night in New York, melancholy",
+      id: "rainy-night-sydney",
+      sentence: "rainy night in Sydney, melancholy",
     },
     { id: "misty-dawn-west-lake", sentence: "misty dawn at West Lake" },
   ],

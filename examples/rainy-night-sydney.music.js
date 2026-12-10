@@ -1,4 +1,4 @@
-// Prompt: "rainy night in New York, melancholy"
+// Prompt: "rainy night in Sydney, melancholy"
 // Decisions (sentence -> song):
 //  - Mood: slow and sad -> 66 BPM, A minor (Am9 - Fmaj7 - Dm9 - E7 turnaround), 16 bars, loops.
 //  - Weather: rain -> filtered pink noise (band-limited, no hiss) + sparse glass drops.
@@ -44,7 +44,7 @@ const lead = degree(`<[~ 4 ~ 2@2 ~ 1 ~] [~ ~ 3 ~ 2 ~ 0@2] [~ 4 ~ 5@2 4 ~ 2 ~] [0
   .lpf(5000).room(0.4);
 
 export default song(
-  { title: "Rainy night in New York", bpm: 66, bars: 16,
+  { title: "Rainy night in Sydney", bpm: 66, bars: 16,
     each: (t) => t.roomsize(3), master: { gain: 2.6, ceiling: -1, limiter: "soft" } },
   { rain, drops, pad, piano, 0.35: { bass, kick, rim, shaker }, 0.7: { lead } },
 );
