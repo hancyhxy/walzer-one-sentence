@@ -3,7 +3,7 @@
 import "./prompt-bar.css";
 
 export interface PromptExample {
-  /** The file stem in examples/, e.g. "rainy-night-sydney". */
+  /** The file stem in examples/, e.g. "rainy-night-tokyo". */
   id: string;
   /** The sentence the song was written from. */
   sentence: string;
