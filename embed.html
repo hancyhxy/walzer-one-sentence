@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b0c0e" />
+    <link rel="icon" href="/walzer-one-sentence/favicon.svg" type="image/svg+xml" sizes="any" />
+    <title>Walzer in an app</title>
+    <style>:root{--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark;--bg:#0b0c0e;--surface:#121214;--chip:#1f1f23;--text:#e6e6e7;--dim:#77777e;--mint:#3ee0b0;--mono:ui-monospace, "SF Mono", Menlo, Consolas, monospace}body{box-sizing:border-box;min-height:100dvh;color:var(--text);background:var(--bg);place-items:center;margin:0;padding:16px;font:14px/1.5 system-ui,sans-serif;display:grid}main{background:var(--surface);border-radius:16px;gap:18px;width:min(420px,100%);padding:24px;display:grid}h1{margin:0;font-size:17px}p{color:var(--dim);margin:0}button{min-height:40px;font:500 13px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--bg);background:var(--mint);cursor:pointer;border:0;border-radius:8px}button[aria-pressed=true]{color:var(--text);background:var(--chip)}label{font:12px var(--mono);color:var(--dim);gap:8px;display:grid}input[type=range]{accent-color:var(--mint)}output,#status{font:12px var(--mono);color:var(--dim)}</style>
+    <script type="module" crossorigin src="/walzer-one-sentence/assets/embed-6xW6N-DV.js"></script>
+    <link rel="modulepreload" crossorigin href="/walzer-one-sentence/assets/audio-BofLg7Vc.js">
+    <link rel="modulepreload" crossorigin href="/walzer-one-sentence/assets/theory-Ct7cCod9.js">
+  </head>
+  <body>
+    <main>
+      <h1>Walzer in an app</h1>
+      <p>
+        A song written as a JavaScript module and played with
+        <code>play()</code>. Raise the intensity and the layers join in time.
+      </p>
+      <button id="play" aria-pressed="false">Play</button>
+      <label
+        >Intensity <output id="level">0.30</output>
+        <input
+          id="intensity"
+          type="range"
+          min="0"
+          max="1"
+          step="0.01"
+          value="0.3"
+        />
+      </label>
+      <div id="status" role="status">Stopped</div>
+    </main>
+  </body>
+</html>
