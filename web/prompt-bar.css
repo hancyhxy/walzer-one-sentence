@@ -1,0 +1,107 @@
+/* The prompt bar under the top bar, and the footer. Same tokens as style.css. */
+.prompt-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0 var(--gap) var(--gap);
+  padding: 10px var(--pad) 8px;
+  border-radius: var(--tile);
+  background: var(--surface);
+  font-family: var(--mono);
+}
+.prompt-label {
+  font: var(--label);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.prompt-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.prompt-input {
+  flex: 1 1 320px;
+  min-width: 0;
+  height: 36px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--chip);
+  color: var(--mint);
+  font: 14px/1 var(--mono);
+  caret-color: var(--mint);
+}
+.prompt-input::placeholder {
+  color: var(--dim);
+}
+.prompt-input:focus-visible {
+  outline: 1px solid var(--accent-soft);
+}
+.prompt-bar.is-typing .prompt-input {
+  box-shadow: 0 0 0 1px var(--accent-soft);
+}
+.prompt-examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.prompt-example {
+  height: 36px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--chip);
+  color: var(--text);
+  font: 12.5px/1 var(--mono);
+  cursor: pointer;
+  text-align: left;
+}
+.prompt-example::before {
+  content: attr(data-n);
+  margin-right: 8px;
+  color: var(--cyan);
+}
+.prompt-example:nth-child(2)::before {
+  color: var(--amber);
+}
+.prompt-example:hover {
+  background: var(--chip-hover);
+}
+.prompt-example:focus-visible {
+  outline: 1px solid var(--accent-soft);
+}
+.prompt-note {
+  min-height: 1.3em;
+  margin: 0;
+  font: 12px/1.3 var(--mono);
+  color: var(--amber);
+}
+.site-footer {
+  padding: 8px var(--pad) 10px;
+  text-align: center;
+  font: 11px/1.4 var(--mono);
+  color: var(--dim);
+}
+/* The workstation keeps filling the screen; the bar and the footer take their share. */
+@media (min-width: 1280px) {
+  .studio {
+    height: calc(100dvh - 52px - 100px - 34px);
+  }
+}
+@media (max-width: 759px) {
+  .prompt-bar {
+    padding-inline: 12px;
+  }
+  .prompt-examples {
+    flex-direction: column;
+    width: 100%;
+  }
+  .prompt-example {
+    height: auto;
+    min-height: 36px;
+    padding-block: 9px;
+    line-height: 1.3;
+  }
+}

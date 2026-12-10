@@ -44,6 +44,7 @@ import { SandboxedCompiler } from "./sandbox.ts";
 import { audioFolder } from "./audio.ts";
 import { icons } from "./icons.ts";
 import { setPlayback } from "../src/ui/notation-help.ts";
+import { mountPromptBar } from "./prompt-bar.ts";
 
 // Full-color track inks on near-black, stepping round the hue circle so neighbors differ.
 const colors = [
@@ -288,6 +289,8 @@ let score: SongView | undefined,
 let renderWorker: Worker | undefined, audioContext: AudioContext | undefined;
 const drafts = new Map<string, string>();
 
+// True while the prompt bar types an example into the editor (see web/prompt-bar.ts).
+let revealing = false;
 type StatusKind = "idle" | "busy" | "playing" | "error";
 const status = (text: string, kind: StatusKind = "idle") => {
   $("status").textContent = text;
@@ -434,6 +437,7 @@ function showHistory() {
   $<HTMLButtonElement>("redo").disabled = !redo;
 }
 function edited() {
+  if (revealing) return; // the prompt bar is typing the code in
   const example = exampleById(currentExample);
   const text = editor.text();
   const dirty = !!example && text !== example.source;
@@ -1612,6 +1616,29 @@ window.addEventListener("beforeunload", () => {
   player?.dispose();
   for (const cancel of Object.values(cancels)) cancel?.();
   renderWorker?.terminate();
+});
+mountPromptBar($("studio").parentElement!, {
+  examples: [
+    {
+      id: "rainy-night-new-york",
+      sentence: "rainy night in New York, melancholy",
+    },
+    { id: "misty-dawn-west-lake", sentence: "misty dawn at West Lake" },
+  ],
+  source: (id) => exampleById(id)?.source ?? "",
+  begin(id) {
+    revealing = true;
+    void choose(id); // switches title, waveforms and spectrum to the song, through the editor's own path
+    editor.setText("");
+  },
+  show(text) {
+    editor.setText(text);
+    editor.view.scrollDOM.scrollTop = editor.view.scrollDOM.scrollHeight;
+  },
+  finish() {
+    revealing = false;
+    void start(); // compile and play through the editor's own pipeline
+  },
 });
 setPlayButton("idle");
 intensityInput.dispatchEvent(new Event("input"));
